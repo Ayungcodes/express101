@@ -1,11 +1,12 @@
-const express = require("express");
-const path = require("path");
-const port = 8000;
+import express from "express";
+import path from "path";
+import posts from "./routes/posts.js";
+const port = process.env.PORT || 8080;
 
 const app = express();
 
 // setup static
-app.use(express.static(path.join(__dirname, "public")));
+// app.use(express.static(path.join(__dirname, "public")));
 
 // app.get("/", (req, res) => {
 //   res.sendFile(path.join(__dirname, "public", "index.html"));
@@ -14,5 +15,8 @@ app.use(express.static(path.join(__dirname, "public")));
 // app.get("/about", (req, res) => {
 //   res.sendFile(path.join(__dirname, 'public', 'about.html'));
 // });
+
+// routes
+app.use("/api/posts", posts);
 
 app.listen(port, () => console.log(`Server is running on port: ${port}`));
