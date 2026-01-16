@@ -1,4 +1,4 @@
-import express from 'express';
+import express from "express";
 const router = express.Router();
 
 const posts = [
@@ -26,6 +26,19 @@ router.get("/:id", (req, res) => {
     return res.status(404).send(`A post with the id of ${id} was not found`);
   }
   res.status(200).json(post);
+});
+
+// create new post
+router.post("/", (req, res) => {
+  const newPost = {
+    id: posts.length + 1,
+    title: req.body.title,
+  };
+  if (!newPost.title) {
+    return res.status(400).json({ msg: "Please include a title" });
+  }
+  posts.push(newPost)
+  res.status(201).json(posts);
 });
 
 export default router;
